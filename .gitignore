@@ -3,6 +3,13 @@
 !/.gitignore
 !/AndroidManifest.xml
 !/build.gradle
+!/build.sh
+!/emu-ct07.sh
+!/install.sh
+!/ct07
+/ct07/build/
+/ct07/docs/
+!/docs
 !/COPYING
 !/gradle
 !/gradle.properties
