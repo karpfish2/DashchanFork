@@ -1,11 +1,14 @@
 package com.mishiranu.dashchan.ct07;
 
+import android.content.Context;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLSocketFactory;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -14,8 +17,14 @@ import org.json.JSONObject;
 final class Api {
     static final String HOST = "https://2ch.hk";
     private static final int MAX_RESPONSE = 16 * 1024 * 1024;
+    private static Context context;
 
     private Api() {}
+
+    /** Вызывается из onCreate до запуска сетевых задач. */
+    static void init(Context value) {
+        context = value.getApplicationContext();
+    }
 
     static ArrayList<Data.Board> boards() throws IOException, JSONException {
         String text = get(HOST + "/api/mobile/v2/boards");
@@ -88,6 +97,12 @@ final class Api {
 
     private static byte[] getBytes(String url, int limit) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        if (connection instanceof HttpsURLConnection) {
+            SSLSocketFactory factory = Tls.socketFactory(context);
+            if (factory != null) {
+                ((HttpsURLConnection) connection).setSSLSocketFactory(factory);
+            }
+        }
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         connection.setInstanceFollowRedirects(true);

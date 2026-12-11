@@ -53,6 +53,7 @@ public final class DashActivity extends Activity implements ImageLoader.Callback
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
+        Api.init(this);
         images = new ImageLoader(this, this);
         setDefaultBoards();
         view = new DashView(this);

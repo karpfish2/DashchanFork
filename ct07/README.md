@@ -4,10 +4,10 @@
 репозитория; этот каталог — отдельное приложение без Gradle, AndroidX и сторонних JAR.
 
 - пакет: `com.mishiranu.dashchan.ct07`;
-- min/target SDK: 25, сборка против установленного `android.jar`;
+- min/target SDK: 23, сборка против установленного `android.jar`;
 - экран: 240×320, ldpi, только кнопки;
-- APK: около 33 КБ, PSS при чтении треда около 33 МБ на эмуляторе;
-- сеть: `HttpURLConnection` + `org.json`, без WebView;
+- APK: около 37 КБ, PSS при чтении треда около 33 МБ на эмуляторе;
+- сеть: `HttpURLConnection` + `org.json`, без WebView; системные корни TLS + ISRG Root X1 в APK (`res/raw/roots.pem`);
 - изображения: `BitmapFactory` с sampling и RGB_565, LRU-кеш 4 МБ.
 
 ## Возможности MVP
